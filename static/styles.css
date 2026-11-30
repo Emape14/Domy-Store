@@ -27,3 +27,26 @@
 .logout{margin-left:auto;border:1px solid var(--line);background:#fff;border-radius:8px;padding:6px 9px;font:600 11px 'DM Sans';color:#777589;cursor:pointer}.logout:hover{color:var(--purple);border-color:var(--purple)}
 .offline.local i{background:var(--orange)}
 @media(max-width:820px){.login-screen{grid-template-columns:1fr;overflow:auto}.login-hero{padding:24px;gap:22px}.hero-copy h2{font-size:24px}.login-card{padding:24px}}
+
+/* ===== Funciones añadidas según los casos de uso del proyecto T2 ===== */
+.inline-check{display:flex;align-items:center;gap:9px;margin:12px 0;color:#777589;font-size:11px;font-weight:600}
+.inline-check input{width:auto}
+.inline-warning{margin:12px 0 0;padding:10px 12px;background:#fff4e6;border:1px solid #f4d9b5;border-radius:8px;color:#9b6524;font-size:11px}
+button:disabled{opacity:.45;cursor:not-allowed!important;box-shadow:none!important}
+.file-link{color:var(--purple);font-weight:700;text-decoration:none}
+.file-link:hover{text-decoration:underline}
+.permission-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:14px 0}
+.permission-item{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 12px;border:1px solid var(--line);border-radius:9px;background:#fcfbff;font-size:11px}
+.permission-item select{max-width:170px;width:55%;border:1px solid var(--line);border-radius:7px;padding:8px;background:#fff;color:#555268;font:11px 'DM Sans'}
+.credentials{margin-top:14px;padding:14px 16px;background:#eef8f2;border:1px solid #ccebd7;border-radius:10px;color:#286b49;font-size:12px;line-height:1.5}
+.credentials p{margin:7px 0}
+.credentials strong{font-family:monospace;font-size:13px}
+.attendance-actions{display:flex;gap:10px;flex-wrap:wrap;margin:10px 0 16px}
+.cash-stats{margin:12px 0 20px}
+@media(max-width:700px){.permission-grid{grid-template-columns:1fr}.permission-item{align-items:flex-start;flex-direction:column}.permission-item select{width:100%;max-width:none}.cash-stats{grid-template-columns:repeat(2,1fr)}}
+.heading-actions{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.cash-change-panel{display:grid;grid-template-columns:1fr 1fr;align-items:end;gap:14px;margin:12px 0}
+.cash-change-panel input{width:100%;border:1px solid var(--line);border-radius:7px;padding:10px 11px;color:#444257;background:#fff;font:11px 'DM Sans'}
+.change-display{display:flex;align-items:center;justify-content:space-between;gap:10px;background:#f4f1ff;border:1px solid #e5defb;border-radius:8px;padding:12px;color:#71629f;font-size:11px}
+.change-display strong{font:800 17px Manrope;color:#4f3e91}
+@media(max-width:700px){.heading-actions{width:100%}.cash-change-panel{grid-template-columns:1fr}}

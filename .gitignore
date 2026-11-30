@@ -1,0 +1,20 @@
+# Datos locales y credenciales privadas
+secret.key
+domy_store.db
+*.db-journal
+*.sqlite-wal
+*.sqlite-shm
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Evidencias y archivos subidos durante las pruebas
+static/uploads/
+
+# Sistema operativo y editor
+.DS_Store
+Thumbs.db
+.vscode/
