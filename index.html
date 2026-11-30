@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Domy Store | Sistema de Gestión</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="static/styles.css">
+</head>
+<body>
+<div class="login-screen" id="login-screen">
+  <section class="login-hero">
+    <div class="brand light"><div class="brand-mark">D</div><div><b>domy<span>store</span></b><small>GESTIÓN COMERCIAL</small></div></div>
+    <div class="hero-copy"><h2>Controla compras, almacén y ventas desde un solo lugar.</h2><p>Cada trabajador entra con su propio usuario y solo ve las opciones que le corresponden a su puesto.</p></div>
+    <small class="hero-foot">Prototipo académico · 2026</small>
+  </section>
+  <section class="login-card">
+    <form id="login-form" autocomplete="off">
+      <div class="eyebrow">ACCESO AL SISTEMA</div><h1>Iniciar sesión</h1><p class="login-sub">Ingresa con tu usuario de trabajador.</p>
+      <label>Usuario<input id="l-user" placeholder="Ej. admin" autocomplete="username" required></label>
+      <label>Contraseña<div class="pass-wrap"><input id="l-pass" type="password" placeholder="••••••••" autocomplete="current-password" required><button type="button" class="eye" id="l-eye" aria-label="Mostrar contraseña">👁</button></div></label>
+      <div class="login-error" id="login-error" role="alert"></div>
+      <button class="primary login-btn" id="login-btn" type="submit">Ingresar →</button>
+    </form>
+    <div class="conn-box" id="conn-box"><i></i><span id="conn-text">Comprobando conexión…</span><button type="button" class="text-btn" id="retry-conn">Reintentar</button></div>
+    <div class="demo-box">
+      <div class="side-label">CUENTAS DE DEMOSTRACIÓN · clic para rellenar</div>
+      <div class="demo-list" id="demo-list"></div>
+    </div>
+  </section>
+</div>
+<div class="app-shell hidden" id="app-shell">
+  <aside class="sidebar">
+    <div class="brand"><div class="brand-mark">D</div><div><b>domy<span>store</span></b><small>GESTIÓN COMERCIAL</small></div></div>
+    <div class="side-label">MENÚ PRINCIPAL</div>
+    <nav>
+      <button class="nav-item active" data-page="dashboard"><span>▦</span> Resumen</button>
+      <button class="nav-item" data-page="orders" data-need="orders:r"><span>▤</span> Órdenes de compra</button>
+      <button class="nav-item" data-page="reception" data-need="reception:r"><span>⇩</span> Recepción</button>
+      <button class="nav-item" data-page="products" data-need="products:r"><span>▣</span> Productos</button>
+      <button class="nav-item" data-page="sales" data-need="sales:r"><span>＄</span> Ventas</button>
+      <button class="nav-item" data-page="inventory" data-need="inventory:r"><span>▥</span> Inventario / Kardex</button>
+      <button class="nav-item" data-page="incidents" data-need="incidents:r"><span>♧</span> Personal e incidencias</button>
+      <button class="nav-item" data-page="users" data-need="users:r"><span>☺</span> Trabajadores</button>
+    </nav>
+    <div class="sidebar-bottom"><div class="help-icon">?</div><div><b>¿Necesitas ayuda?</b><small>Guía rápida del sistema</small></div></div>
+    <div class="user-mini"><div class="avatar" id="u-avatar">AD</div><div><b id="u-name">Administrador</b><small id="u-role">Domy Store</small></div><button class="logout" id="logout-btn" title="Cerrar sesión">⎋ Salir</button></div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar"><div class="crumb">Domy Store <span>/</span> <b id="crumb">Resumen</b></div>
+      <div class="top-actions"><span class="offline" id="mode-badge"><i></i> <span id="mode-text">Sistema local</span></span><div class="avatar small" id="u-avatar2">AD</div></div>
+    </header>
+
+    <section class="page active" id="page-dashboard">
+      <div class="page-heading"><div><div class="eyebrow">PANEL DE CONTROL</div><h1>¡Bienvenido a Domy Store!</h1><p>Este es el resumen de las operaciones de tu librería.</p></div><div class="date-chip" id="today"></div></div>
+      <div class="stats">
+        <article class="stat-card"><div class="stat-top"><span>Productos registrados</span><span class="stat-icon violet">▣</span></div><strong id="stat-products">—</strong><small>En el catálogo</small></article>
+        <article class="stat-card"><div class="stat-top"><span>Órdenes de compra</span><span class="stat-icon blue">▤</span></div><strong id="stat-orders">—</strong><small>Registradas en el sistema</small></article>
+        <article class="stat-card"><div class="stat-top"><span>Ventas registradas</span><span class="stat-icon green">＄</span></div><strong id="stat-sales">—</strong><small>Transacciones guardadas</small></article>
+        <article class="stat-card"><div class="stat-top"><span>Stock por reponer</span><span class="stat-icon orange">!</span></div><strong id="stat-low">—</strong><small>Productos en nivel mínimo</small></article>
+      </div>
+      <div class="dashboard-grid">
+        <div class="panel"><div class="panel-head"><div><h2>Accesos rápidos</h2><p>Continúa con una operación frecuente.</p></div></div>
+          <div class="quick-grid">
+            <button class="quick-card" data-go="orders" data-need="orders:w"><span class="quick-icon violet">＋</span><b>Nueva orden de compra</b><small>Solicita productos al proveedor</small><span class="arrow">↗</span></button>
+            <button class="quick-card" data-go="reception" data-need="reception:w"><span class="quick-icon blue">⇩</span><b>Registrar recepción</b><small>Ingresa mercadería al almacén</small><span class="arrow">↗</span></button>
+            <button class="quick-card" data-go="sales" data-need="sales:w"><span class="quick-icon green">＄</span><b>Registrar venta</b><small>Procesa una compra en mostrador</small><span class="arrow">↗</span></button>
+            <button class="quick-card" data-go="products" data-need="products:w"><span class="quick-icon orange">▣</span><b>Agregar producto</b><small>Actualiza el catálogo</small><span class="arrow">↗</span></button>
+          </div>
+        </div>
+        <div class="panel"><div class="panel-head"><div><h2>Resumen de ventas</h2><p>Acumulado de ventas registradas</p></div><span class="soft-tag">Demo</span></div>
+          <div class="revenue"><span>S/</span><strong id="stat-revenue">0.00</strong></div><div class="chart-bars"><i style="height:34%"></i><i style="height:54%"></i><i style="height:42%"></i><i style="height:72%"></i><i style="height:58%"></i><i style="height:88%"></i><i style="height:65%"></i><i style="height:100%"></i></div><div class="chart-labels"><span>Lun</span><span>Mar</span><span>Mié</span><span>Jue</span><span>Vie</span><span>Sáb</span><span>Dom</span></div>
+        </div>
+      </div>
+      <div class="panel low-panel" data-need="products:r"><div class="panel-head"><div><h2>Productos que necesitan reposición</h2><p>Revisa los artículos que llegaron al stock mínimo.</p></div><button class="text-btn" data-go="products">Ver productos →</button></div><div id="low-stock-list" class="table-wrap"></div></div>
+    </section>
+
+    <section class="page" id="page-orders">
+      <div class="page-heading"><div><div class="eyebrow">ABASTECIMIENTO</div><h1>Órdenes de compra</h1><p>Registra pedidos a proveedores y consulta su estado.</p></div><button class="primary" id="new-order-btn" data-need="orders:w">＋ Nueva orden</button></div>
+      <div class="panel"><div class="panel-head"><div><h2>Listado de órdenes</h2><p>Órdenes registradas en la base de datos local.</p></div><input class="search" id="order-search" placeholder="⌕  Buscar orden o proveedor..."></div><div id="orders-table" class="table-wrap"></div></div>
+      <div class="panel form-panel hidden" id="order-form"><div class="panel-head"><div><h2>Registrar orden de compra</h2><p>Selecciona proveedor y agrega los productos solicitados.</p></div><button class="close-btn" id="close-order">×</button></div>
+        <div class="form-grid"><label>Proveedor<select id="order-supplier"></select></label><label>Fecha<input type="date" id="order-date" disabled></label></div>
+        <div class="add-line"><label>Producto<select id="order-product"></select></label><label>Cantidad<input type="number" id="order-qty" min="1" value="1"></label><label>Costo unitario (S/)<input type="number" id="order-cost" min="0" step=".01" value="1.00"></label><button class="secondary" id="add-line">Agregar</button></div>
+        <div id="order-lines" class="table-wrap empty-state">Aún no agregaste productos a la orden.</div>
+        <div class="form-footer"><div>Total estimado <strong id="order-total">S/ 0.00</strong></div><button class="primary" id="save-order">Guardar y emitir orden →</button></div>
+      </div>
+    </section>
+
+    <section class="page" id="page-reception">
+      <div class="page-heading"><div><div class="eyebrow">ALMACÉN</div><h1>Recepción de mercadería</h1><p>Compara lo solicitado con los productos que llegaron al local.</p></div></div>
+      <div class="panel"><div class="panel-head"><div><h2>Órdenes pendientes</h2><p>Selecciona una orden para registrar las cantidades recibidas.</p></div></div><div id="reception-list" class="table-wrap"></div></div>
+      <div class="panel hidden" id="receive-form"><div class="panel-head"><div><h2 id="receive-title">Registrar recepción</h2><p>Ingresa la cantidad recibida en buen estado.</p></div></div><label class="standalone">N.º de guía de remisión<input id="guide-number" placeholder="Ej. GR-000123"></label><div id="receive-lines" class="table-wrap"></div><label class="standalone">Observaciones<textarea id="receive-notes" rows="2" placeholder="Diferencias, productos dañados, etc."></textarea></label><div class="form-footer"><span class="muted">El stock se actualizará al confirmar.</span><button class="primary" id="confirm-reception">Confirmar recepción</button></div></div>
+    </section>
+
+    <section class="page" id="page-products">
+      <div class="page-heading"><div><div class="eyebrow">CATÁLOGO</div><h1>Productos</h1><p>Administra artículos, precios y niveles de stock.</p></div><button class="primary" id="new-product-btn" data-need="products:w">＋ Nuevo producto</button></div>
+      <div class="panel hidden" id="product-form"><div class="panel-head"><div><h2>Registrar producto</h2><p>Completa los datos del artículo.</p></div><button class="close-btn" id="close-product">×</button></div>
+        <div class="form-grid three"><label>Nombre<input id="p-name" placeholder="Nombre del producto"></label><label>Categoría<input id="p-category" placeholder="Categoría"></label><label>SKU / Código<input id="p-sku" placeholder="COD-001"></label><label>Stock inicial<input id="p-stock" type="number" min="0" value="0"></label><label>Stock mínimo<input id="p-min" type="number" min="0" value="5"></label><label>Costo (S/)<input id="p-cost" type="number" step=".01" value="0"></label><label>Precio de venta (S/)<input id="p-price" type="number" step=".01" value="0"></label></div><div class="form-footer"><span></span><button class="primary" id="save-product">Guardar producto</button></div>
+      </div>
+      <div class="panel"><div class="panel-head"><div><h2>Catálogo de productos</h2><p>Existencias y precios actuales.</p></div><input class="search" id="product-search" placeholder="⌕  Buscar producto..."></div><div id="products-table" class="table-wrap"></div></div>
+    </section>
+
+    <section class="page" id="page-sales">
+      <div class="page-heading"><div><div class="eyebrow">PUNTO DE VENTA</div><h1>Ventas</h1><p>Registra las ventas y descuenta automáticamente el stock.</p></div></div>
+      <div class="dashboard-grid sales-grid"><div class="panel"><div class="panel-head"><div><h2>Nueva venta</h2><p>Agrega los productos solicitados por el cliente.</p></div></div><div class="add-line"><label>Producto<select id="sale-product"></select></label><label>Cantidad<input id="sale-qty" type="number" min="1" value="1"></label><button class="secondary" id="sale-add">Agregar</button></div><div id="sale-lines" class="table-wrap empty-state">No hay productos agregados.</div><div class="form-footer"><div>Total <strong id="sale-total">S/ 0.00</strong></div></div><label class="standalone">Medio de pago<select id="payment-method"><option>Efectivo</option><option>Yape</option><option>Plin</option><option>Tarjeta</option></select></label><button class="primary full" id="save-sale">Registrar venta</button></div>
+      <div class="panel"><div class="panel-head"><div><h2>Ventas recientes</h2><p>Historial de transacciones.</p></div></div><div id="sales-table" class="table-wrap"></div></div></div>
+    </section>
+
+    <section class="page" id="page-inventory">
+      <div class="page-heading"><div><div class="eyebrow">CONTROL DE EXISTENCIAS</div><h1>Inventario y Kardex</h1><p>Consulta movimientos de entrada y salida de productos.</p></div></div>
+      <div class="panel"><div class="panel-head"><div><h2>Movimientos de inventario</h2><p>Entradas por recepción y salidas por venta.</p></div></div><div id="movements-table" class="table-wrap"></div></div>
+    </section>
+
+    <section class="page" id="page-incidents">
+      <div class="page-heading"><div><div class="eyebrow">GESTIÓN DE PERSONAL</div><h1>Incidencias del personal</h1><p>Registra faltas y observaciones en el historial del trabajador.</p></div><button class="primary" id="new-incident-btn" data-need="incidents:w">＋ Registrar incidencia</button></div>
+      <div class="panel hidden" id="incident-form"><div class="panel-head"><div><h2>Nueva incidencia</h2><p>Ingresa los datos del trabajador y lo ocurrido.</p></div><button class="close-btn" id="close-incident">×</button></div><div class="form-grid"><label>Trabajador<input id="i-employee" placeholder="Nombre del trabajador"></label><label>Tipo<select id="i-type"><option>Tardanza</option><option>Falta</option><option>Llamada de atención</option><option>Otro</option></select></label><label class="span-two">Descripción<textarea id="i-description" rows="3" placeholder="Describe brevemente la incidencia"></textarea></label></div><div class="form-footer"><span></span><button class="primary" id="save-incident">Guardar incidencia</button></div></div>
+      <div class="panel"><div class="panel-head"><div><h2>Historial de incidencias</h2><p>Registros de ejemplo y nuevos registros.</p></div></div><div id="incidents-table" class="table-wrap"></div></div>
+    </section>
+        <section class="page" id="page-users">
+      <div class="page-heading"><div><div class="eyebrow">ADMINISTRACIÓN</div><h1>Trabajadores</h1><p>Crea y elimina los usuarios que pueden entrar al sistema.</p></div><button class="primary" id="new-user-btn">＋ Nuevo trabajador</button></div>
+      <div class="panel hidden" id="user-form"><div class="panel-head"><div><h2>Nuevo trabajador</h2><p>Define su usuario, contraseña y puesto.</p></div><button class="close-btn" id="close-user">×</button></div>
+        <div class="form-grid three">
+          <label>Nombre completo<input id="u-fullname" placeholder="Nombre y apellido"></label>
+          <label>Usuario<input id="u-username" placeholder="ej. mperez"></label>
+          <label>Contraseña<input id="u-password" type="password" placeholder="Mínimo 6 caracteres"></label>
+          <label>Puesto<select id="u-role"><option value="admin">Administrador</option><option value="compras">Encargado de Compras</option><option value="almacen">Almacenero</option><option value="ventas">Vendedor / Cajero</option><option value="supervisor">Supervisor de Personal</option></select></label>
+        </div>
+        <div class="form-footer"><span></span><button class="primary" id="save-user">Guardar trabajador →</button></div>
+      </div>
+      <div class="panel"><div class="panel-head"><div><h2>Usuarios del sistema</h2><p>Quienes tienen acceso y con qué puesto.</p></div></div><div id="users-table" class="table-wrap"></div></div>
+    </section>
+    <div class="toast" id="toast"></div>
+    <footer>Domy Store · Sistema local de gestión comercial <span>Prototipo académico · 2026</span></footer>
+  </main>
+</div>
+<script src="static/sql-asm.js"></script>
+<script src="static/local-backend.js"></script>
+<script src="static/app.js"></script>
+</body></html>
